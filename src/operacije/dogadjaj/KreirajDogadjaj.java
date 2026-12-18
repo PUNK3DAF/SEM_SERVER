@@ -24,11 +24,16 @@ public class KreirajDogadjaj extends ApstraktnaGenerickaOperacija {
         if (d.getMesto() == null || d.getMesto().getMestoID() <= 0) {
             throw new Exception("Mesto događaja nije izabrano!");
         }
+
+        if (d.getAnsambl() == null || d.getAnsambl().getAnsamblID() <= 0) {
+            throw new Exception("Ansambl događaja nije izabran!");
+        }
     }
 
     @Override
     protected void izvrsiOperaciju(Object param, String kljuc) throws Exception {
         Dogadjaj d = (Dogadjaj) param;
+        ProveraTerminaDogadjaja.proveri(broker, d, false);
         broker.add(d);
     }
 }

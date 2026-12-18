@@ -1,6 +1,7 @@
 package operacije.dogadjaj;
 
 import domen.Dogadjaj;
+import domen.Ansambl;
 import domen.Mesto;
 import java.time.LocalDate;
 import org.junit.Before;
@@ -21,6 +22,10 @@ public class KreirajDogadjajTest {
         Mesto mesto = new Mesto();
         mesto.setMestoID(3);
         dogadjaj.setMesto(mesto);
+
+        Ansambl ansambl = new Ansambl();
+        ansambl.setAnsamblID(5);
+        dogadjaj.setAnsambl(ansambl);
     }
 
     @Test
@@ -50,6 +55,12 @@ public class KreirajDogadjajTest {
         Mesto mesto = new Mesto();
         mesto.setMestoID(0);
         dogadjaj.setMesto(mesto);
+        operacija.preduslovi(dogadjaj);
+    }
+
+    @Test(expected = Exception.class)
+    public void predusloviNedostajeAnsambl() throws Exception {
+        dogadjaj.setAnsambl(null);
         operacija.preduslovi(dogadjaj);
     }
 }
