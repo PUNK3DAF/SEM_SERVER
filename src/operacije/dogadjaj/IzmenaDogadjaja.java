@@ -37,7 +37,7 @@ public class IzmenaDogadjaja extends ApstraktnaGenerickaOperacija {
     @Override
     protected void izvrsiOperaciju(Object param, String kljuc) throws Exception {
         Dogadjaj d = (Dogadjaj) param;
-        ProveraTerminaDogadjaja.proveri(broker, d, true);
+        ProveraTerminaDogadjaja.proveri(broker, d);
         broker.edit(d);
     }
 }

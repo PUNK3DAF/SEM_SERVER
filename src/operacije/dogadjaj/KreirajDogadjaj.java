@@ -33,7 +33,7 @@ public class KreirajDogadjaj extends ApstraktnaGenerickaOperacija {
     @Override
     protected void izvrsiOperaciju(Object param, String kljuc) throws Exception {
         Dogadjaj d = (Dogadjaj) param;
-        ProveraTerminaDogadjaja.proveri(broker, d, false);
+        ProveraTerminaDogadjaja.proveri(broker, d);
         broker.add(d);
     }
 }

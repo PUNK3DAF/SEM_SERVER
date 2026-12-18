@@ -9,16 +9,24 @@ final class ProveraTerminaDogadjaja {
     }
 
     @SuppressWarnings("unchecked")
-    static void proveri(repository.Repository broker, Dogadjaj dogadjaj, boolean izmena) throws Exception {
-        String uslov = " WHERE dogadjaj.ansambl=" + dogadjaj.getAnsambl().getAnsamblID()
-                + " AND dogadjaj.datum='" + dogadjaj.getDatum() + "'";
-        if (izmena) {
-            uslov += " AND dogadjaj.dogadjajID<>" + dogadjaj.getDogadjajID();
+    static void proveri(repository.Repository broker, Dogadjaj dogadjaj) throws Exception {
+        List<Dogadjaj> dogadjaji = (List<Dogadjaj>) broker.getAll(new Dogadjaj(), null);
+        if (dogadjaji == null) {
+            return;
         }
 
-        List<Dogadjaj> postojeci = (List<Dogadjaj>) (List<?>) broker.getAll(new Dogadjaj(), uslov);
-        if (postojeci != null && !postojeci.isEmpty()) {
-            throw new Exception("Ansambl već ima nastup zakazan za izabrani datum.");
+        for (Dogadjaj postojeci : dogadjaji) {
+            if (postojeci == null || postojeci.getAnsambl() == null || postojeci.getDatum() == null) {
+                continue;
+            }
+            if (postojeci.getDogadjajID() == dogadjaj.getDogadjajID()
+                    && dogadjaj.getDogadjajID() > 0) {
+                continue;
+            }
+            if (postojeci.getAnsambl().getAnsamblID() == dogadjaj.getAnsambl().getAnsamblID()
+                    && postojeci.getDatum().equals(dogadjaj.getDatum())) {
+                throw new Exception("Ansambl već ima nastup zakazan za izabrani datum.");
+            }
         }
     }
 }
